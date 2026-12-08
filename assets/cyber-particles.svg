@@ -1,8 +1,9 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="900" height="210" viewBox="0 70 900 210">
+     width="900" height="240" viewBox="0 0 900 240">
 
   <defs>
+
     <radialGradient id="bg">
       <stop offset="0%" stop-color="#08251e"/>
       <stop offset="100%" stop-color="#010504"/>
@@ -14,20 +15,21 @@
       <stop offset="100%" stop-color="#00e9ff"/>
     </linearGradient>
 
-    <pattern id="grid" width="30" height="30"
+    <pattern id="grid" width="25" height="25"
              patternUnits="userSpaceOnUse">
-      <path d="M30 0H0V30" fill="none"
+      <path d="M25 0H0V25" fill="none"
             stroke="#124438" stroke-width=".6"/>
     </pattern>
 
-    <pattern id="dots" width="5" height="5"
+    <pattern id="dots" width="4" height="4"
              patternUnits="userSpaceOnUse">
-      <circle cx="2.5" cy="2.5" r="1.7"
+      <circle cx="2" cy="2" r="1.4"
               fill="#00ffac"/>
     </pattern>
 
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
+    <filter id="glow" x="-20%" y="-50%"
+            width="140%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -38,21 +40,28 @@
             width="160%" height="300%">
       <feTurbulence type="fractalNoise"
                     baseFrequency=".025"
-                    numOctaves="2" seed="8"/>
+                    numOctaves="2"
+                    seed="8"
+                    result="noise"/>
+
       <feDisplacementMap in="SourceGraphic"
+                         in2="noise"
                          scale="0"
                          xChannelSelector="R"
                          yChannelSelector="G">
+
         <animate attributeName="scale"
-                 values="170;0;0;170"
+                 values="140;0;0;140"
                  keyTimes="0;.23;.77;1"
                  dur="5s"
                  repeatCount="indefinite"/>
+
       </feDisplacementMap>
     </filter>
 
-    <linearGradient id="scanner" x1="0" y1="0"
-                    x2="0" y2="1">
+    <linearGradient id="scanner"
+                    x1="0%" y1="0%"
+                    x2="0%" y2="100%">
       <stop offset="0%" stop-color="#00ffaa"
             stop-opacity="0"/>
       <stop offset="50%" stop-color="#00ffaa"
@@ -60,12 +69,18 @@
       <stop offset="100%" stop-color="#00ffaa"
             stop-opacity="0"/>
     </linearGradient>
+
+    <clipPath id="panel">
+      <rect width="900" height="240" rx="10"/>
+    </clipPath>
+
   </defs>
 
   <style>
+
     .role {
       font-family: monospace;
-      font-size: 51px;
+      font-size: 48px;
       font-weight: 900;
       text-anchor: middle;
       fill: url(#dots);
@@ -100,155 +115,216 @@
     }
 
     @keyframes blink {
-      50% { opacity: .25; }
+      50% { opacity: .3; }
     }
+
   </style>
 
-  <!-- Cyber background -->
-  <rect width="900" height="350"
-        rx="12" fill="url(#bg)"/>
+  <!-- Compact cyber background -->
 
-  <rect width="900" height="350"
-        fill="url(#grid)" opacity=".6"/>
+  <g clip-path="url(#panel)">
 
-  <!-- HUD rotating rings -->
-  <g fill="none" stroke="#00ffac"
-     opacity=".14" stroke-dasharray="45 18">
+    <rect width="900" height="240"
+          rx="10" fill="url(#bg)"/>
 
-    <circle cx="450" cy="175" r="95">
-      <animateTransform attributeName="transform"
-        type="rotate" from="0 450 175"
-        to="360 450 175" dur="18s"
-        repeatCount="indefinite"/>
-    </circle>
+    <rect width="900" height="240"
+          fill="url(#grid)" opacity=".6"/>
 
-    <circle cx="450" cy="175" r="135">
-      <animateTransform attributeName="transform"
-        type="rotate" from="360 450 175"
-        to="0 450 175" dur="25s"
-        repeatCount="indefinite"/>
-    </circle>
+    <!-- Rotating HUD rings -->
 
-    <circle cx="450" cy="175" r="165"/>
-  </g>
+    <g fill="none"
+       stroke="#00ffac"
+       opacity=".16"
+       stroke-dasharray="35 15">
 
-  <!-- Cyber corner borders -->
-  <g stroke="#00ffac" stroke-width="2"
-     fill="none">
-    <path d="M15 45V15H45"/>
-    <path d="M855 15H885V45"/>
-    <path d="M15 305V335H45"/>
-    <path d="M855 335H885V305"/>
-  </g>
+      <circle cx="450" cy="120" r="65">
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 450 120"
+          to="360 450 120"
+          dur="15s"
+          repeatCount="indefinite"/>
+      </circle>
 
-  <!-- Header -->
-  <text x="30" y="35" class="hud">
-    TECHSMARTSATYAM // IDENTITY PROTOCOL
-  </text>
+      <circle cx="450" cy="120" r="90">
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="360 450 120"
+          to="0 450 120"
+          dur="22s"
+          repeatCount="indefinite"/>
+      </circle>
 
-  <text x="870" y="35" text-anchor="end"
-        class="hud blink">
-    SYSTEM ONLINE
-  </text>
-
-  <!-- Particle field -->
-  <g fill="#00ffac" opacity=".5">
-    <circle cx="80" cy="85" r="2">
-      <animate attributeName="cy" values="85;280;85"
-        dur="7s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="190" cy="270" r="1.5">
-      <animate attributeName="cy" values="270;60;270"
-        dur="9s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="320" cy="90" r="2">
-      <animate attributeName="cy" values="90;290;90"
-        dur="6s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="580" cy="270" r="1.5">
-      <animate attributeName="cy" values="270;60;270"
-        dur="8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="730" cy="80" r="2">
-      <animate attributeName="cy" values="80;280;80"
-        dur="10s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="830" cy="260" r="2">
-      <animate attributeName="cy" values="260;70;260"
-        dur="7s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-
-  <!-- Animated developer roles -->
-  <g filter="url(#glow)">
-    <g filter="url(#morph)">
-
-      <text x="450" y="190" class="role r1">
-        FRONTEND DEVELOPER
-      </text>
-
-      <text x="450" y="190" class="role r2">
-        BACKEND DEVELOPER
-      </text>
-
-      <text x="450" y="190" class="role r3">
-        FULL STACK DEVELOPER
-      </text>
-
-      <text x="450" y="190" class="role r4">
-        AI ENGINEER
-      </text>
-
-      <text x="450" y="190" class="role r5"
-            style="font-size:43px">
-        MACHINE LEARNING ENGINEER
-      </text>
-
-      <text x="450" y="190" class="role r6">
-        JAVA DEVELOPER
-      </text>
-
-      <text x="450" y="190" class="role r7">
-        SOFTWARE ENGINEER
-      </text>
-
-      <text x="450" y="190" class="role r8"
-            style="font-size:43px">
-        DEEP LEARNING RESEARCHER
-      </text>
+      <circle cx="450" cy="120" r="110"/>
 
     </g>
+
+    <!-- Cyber corner borders -->
+
+    <g stroke="#00ffac"
+       stroke-width="2"
+       fill="none">
+
+      <path d="M15 40V15H40"/>
+      <path d="M860 15H885V40"/>
+      <path d="M15 200V225H40"/>
+      <path d="M860 225H885V200"/>
+
+    </g>
+
+    <!-- Header -->
+
+    <text x="30" y="35" class="hud">
+      TECHSMARTSATYAM // IDENTITY PROTOCOL
+    </text>
+
+    <circle cx="760" cy="31" r="3"
+            fill="#00ffac" class="blink"/>
+
+    <text x="870" y="35"
+          text-anchor="end"
+          class="hud blink">
+      SYSTEM ONLINE
+    </text>
+
+    <!-- Moving background particles -->
+
+    <g fill="#00ffac" opacity=".6">
+
+      <circle cx="80" cy="65" r="2">
+        <animate attributeName="cy"
+                 values="65;185;65"
+                 dur="7s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="190" cy="180" r="1.5">
+        <animate attributeName="cy"
+                 values="180;55;180"
+                 dur="9s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="320" cy="70" r="2">
+        <animate attributeName="cy"
+                 values="70;180;70"
+                 dur="6s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="580" cy="180" r="1.5">
+        <animate attributeName="cy"
+                 values="180;55;180"
+                 dur="8s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="730" cy="60" r="2">
+        <animate attributeName="cy"
+                 values="60;180;60"
+                 dur="10s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="830" cy="180" r="2">
+        <animate attributeName="cy"
+                 values="180;60;180"
+                 dur="7s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+    </g>
+
+    <!-- Developer role animation -->
+
+    <g filter="url(#glow)">
+      <g filter="url(#morph)">
+
+        <text x="450" y="135" class="role r1">
+          FRONTEND DEVELOPER
+        </text>
+
+        <text x="450" y="135" class="role r2">
+          BACKEND DEVELOPER
+        </text>
+
+        <text x="450" y="135" class="role r3">
+          FULL STACK DEVELOPER
+        </text>
+
+        <text x="450" y="135" class="role r4">
+          AI ENGINEER
+        </text>
+
+        <text x="450" y="135" class="role r5"
+              style="font-size:42px">
+          MACHINE LEARNING ENGINEER
+        </text>
+
+        <text x="450" y="135" class="role r6">
+          JAVA DEVELOPER
+        </text>
+
+        <text x="450" y="135" class="role r7">
+          SOFTWARE ENGINEER
+        </text>
+
+        <text x="450" y="135" class="role r8"
+              style="font-size:42px">
+          DEEP LEARNING RESEARCHER
+        </text>
+
+      </g>
+    </g>
+
+    <!-- Moving laser scanner -->
+
+    <rect x="20" y="45"
+          width="860" height="22"
+          fill="url(#scanner)">
+
+      <animate attributeName="y"
+               values="45;175;45"
+               dur="5s"
+               repeatCount="indefinite"/>
+
+    </rect>
+
+    <!-- Bottom HUD -->
+
+    <text x="30" y="200" class="hud">
+      PARTICLE ENGINE // ACTIVE
+    </text>
+
+    <text x="870" y="200"
+          class="hud"
+          text-anchor="end">
+      THINK . BUILD . DEPLOY
+    </text>
+
+    <!-- Progress bar background -->
+
+    <rect x="30" y="215"
+          width="840" height="3"
+          rx="1.5"
+          fill="#12352b"/>
+
+    <!-- Animated progress bar -->
+
+    <rect x="30" y="215"
+          width="0" height="3"
+          rx="1.5"
+          fill="url(#neon)">
+
+      <animate attributeName="width"
+               values="0;840"
+               dur="5s"
+               repeatCount="indefinite"/>
+
+    </rect>
+
   </g>
-
-  <!-- Laser scanning effect -->
-  <rect x="20" y="50" width="860"
-        height="25" fill="url(#scanner)">
-    <animate attributeName="y"
-             values="50;280;50"
-             dur="5s"
-             repeatCount="indefinite"/>
-  </rect>
-
-  <!-- Bottom HUD -->
-  <text x="30" y="300" class="hud">
-    PARTICLE ENGINE // ACTIVE
-  </text>
-
-  <text x="870" y="300" class="hud"
-        text-anchor="end">
-    BUILD . DEBUG . DEPLOY
-  </text>
-
-  <!-- Animated loading bar -->
-  <rect x="30" y="315" width="840"
-        height="3" fill="#12352b"/>
-
-  <rect x="30" y="315" width="0"
-        height="3" fill="url(#neon)">
-    <animate attributeName="width"
-             values="0;840"
-             dur="5s"
-             repeatCount="indefinite"/>
-  </rect>
 
 </svg>
