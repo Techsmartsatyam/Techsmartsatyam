@@ -1,4 +1,14 @@
 
+<div align="center">
+
+  <img src="./assets/cyber-particles.svg"
+       width="100%"
+       alt="Cyber Particle Developer Animation" />
+
+</div>
+
+---
+
 ## Technical Skills
 
 <h3 align="center">Programming Languages</h3>
